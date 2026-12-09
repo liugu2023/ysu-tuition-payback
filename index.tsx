@@ -22,9 +22,9 @@ const manifest = validatePluginManifest(manifestJson)
 
 const plugin = definePlugin({
   manifest,
-  inject: ["http", "storage", "i18n", "ui", "slots", "router", "session", "provider"] as const,
+  inject: ["storage", "i18n", "ui", "slots", "router", "session", "provider"] as const,
   apply(ctx) {
-    const { http, storage, i18n, ui, slots, router } = ctx
+    const { storage, i18n, ui, slots, router } = ctx
     const session = ctx.session as unknown as SessionService
     const provider = ctx.provider as unknown as ProviderRuntimeService
 
@@ -57,6 +57,15 @@ const plugin = definePlugin({
       }
     }
 
+    const loadTuitionSnapshot = async (): Promise<TuitionSnapshot> => {
+      const active = provider.getSnapshot().provider ?? (await provider.initialize())
+      const cas = active?.slices?.cas
+      if (!cas) {
+        throw new Error("当前学校提供程序不支持 CAS 单点票据换取")
+      }
+      return fetchEpayTuitionSnapshot(cas, session)
+    }
+
     const refresh = async (): Promise<void> => {
       if (disposed) return
       const snap = session.getSnapshot()
@@ -65,7 +74,7 @@ const plugin = definePlugin({
       store.actions.setLoading(true)
 
       const [tuitionRes, scheduleRes] = await Promise.allSettled([
-        fetchEpayTuitionSnapshot(http, snap.credential),
+        loadTuitionSnapshot(),
         loadScheduleSnapshot(),
       ])
 

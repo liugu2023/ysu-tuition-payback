@@ -8,11 +8,27 @@ importers:
 
   .:
     dependencies:
+      '@orahako/academic-sdk':
+        specifier: ^0.3.7
+        version: 0.3.7(react@19.3.1)
       lucide-react:
         specifier: ^0.577.0
         version: 0.577.0(react@19.3.1)
 
 packages:
+
+  '@capacitor/core@9.1.1':
+    resolution: {integrity: sha512-0gHa12oHr3CPG7MzzPY9psCKDJlcyCNNRE3PEJ7ZaiH+TZs9lZM8kve9p/sJM2YPGLSnOzCNUoCoJH2+JtZqzQ==}
+
+  '@orahako/academic-sdk@0.3.7':
+    resolution: {integrity: sha512-XZ7EfFqik2zNBwIplXQJGKDuCeUq1VoS5upc2SUqKBUgqMW1rCZ+kkjtW8zZv7wQAb6sNdBagrVMxa68W4abZQ==}
+    peerDependencies:
+      react: ^19.2.0
+
+  '@orahako/sdk@0.3.7':
+    resolution: {integrity: sha512-LOrrvfuVao6d59vZCdoTDZVyD9QtIvX1zkuWDJmZFhBLzIs1DXYZbv/Sr7bsmASP6EtJi0u5BrNNXwXWMJHLcQ==}
+    peerDependencies:
+      react: ^19.2.0
 
   lucide-react@0.577.0:
     resolution: {integrity: sha512-4LjoFv2eEPwYDPg/CUdBJQSDfPyzXCRrVW1X7jrx/trgxnxkHFjnVZINbzvzxjN70dxychOfg+FTYwBiS3pQ5A==}
@@ -23,10 +39,37 @@ packages:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
+    engines: {node: '>=10'}
+    hasBin: true
+
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
+
 snapshots:
+
+  '@capacitor/core@9.1.1':
+    dependencies:
+      tslib: 2.9.1
+
+  '@orahako/academic-sdk@0.3.7(react@19.3.1)':
+    dependencies:
+      '@orahako/sdk': 0.3.7(react@19.3.1)
+      react: 19.3.1
+
+  '@orahako/sdk@0.3.7(react@19.3.1)':
+    dependencies:
+      '@capacitor/core': 9.1.1
+      react: 19.3.1
+      semver: 7.8.6
 
   lucide-react@0.577.0(react@19.3.1):
     dependencies:
       react: 19.3.1
 
   react@19.3.1: {}
+
+  semver@7.8.6: {}
+
+  tslib@2.9.1: {}

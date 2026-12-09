@@ -7,10 +7,9 @@
   "entry": "dist/index.js",
   "minAppVersion": "0.15.0",
   "categories": ["toybox", "campus"],
-  "hosts": ["epay.ysu.edu.cn", "cer.ysu.edu.cn"],
+  "hosts": ["epay.ysu.edu.cn"],
   "providerIndependent": true,
   "inject": [
-    "http",
     "storage",
     "i18n",
     "ui",
