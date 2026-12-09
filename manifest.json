@@ -1,0 +1,24 @@
+{
+  "id": "ysu.tuition-payback",
+  "name": "学费回本",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "feature",
+  "entry": "dist/index.js",
+  "minAppVersion": "0.15.0",
+  "categories": ["toybox", "campus"],
+  "hosts": ["epay.ysu.edu.cn", "cer.ysu.edu.cn"],
+  "providerIndependent": true,
+  "inject": [
+    "http",
+    "storage",
+    "i18n",
+    "ui",
+    "slots",
+    "router",
+    "session",
+    "provider"
+  ],
+  "description": "联动燕大缴费平台真实学费与个人课表，实时计算每节课价值、上课每秒回本进度与翘课损失账单",
+  "author": "liugu2023"
+}

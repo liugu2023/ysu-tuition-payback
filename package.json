@@ -1,0 +1,9 @@
+{
+  "name": "ysu-tuition-payback",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "lucide-react": "^0.577.0"
+  }
+}
